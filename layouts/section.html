@@ -1,0 +1,23 @@
+{{ define "main" }}
+<header class="section-header">
+    <p class="section-kicker">Раздел</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}
+    <div class="section-intro">{{ . }}</div>
+    {{ end }}
+</header>
+
+<ul class="issue-toc">
+    {{ range $index, $page := .Pages }}
+    <li>
+        <a href="{{ .RelPermalink }}">
+            <span class="toc-num">{{ printf "%02d" (add $index 1) }}</span>
+            <span class="toc-title">{{ .LinkTitle | markdownify }}</span>
+            <time class="toc-date">{{ .Date.Format "02.01.2006" }}</time>
+        </a>
+    </li>
+    {{ else }}
+    <li class="toc-empty">Пока пусто.</li>
+    {{ end }}
+</ul>
+{{ end }}

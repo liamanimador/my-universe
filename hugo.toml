@@ -1,0 +1,4 @@
+baseURL = 'https://example.org/'
+locale = 'ru'
+defaultContentLanguage = 'ru'
+title = 'Инженерия · Любовь · Запредельное'

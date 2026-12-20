@@ -1,0 +1,31 @@
+{{ define "main" }}
+<section class="cover">
+    <div class="cover-meta">
+        <span>ДОСЬЕ № 01</span>
+        <span>ТРИ НАПРАВЛЕНИЯ / ОДИН ВЕКТОР</span>
+        <span class="status-dot">LIVE</span>
+    </div>
+    
+    <h1>ИНЖЕНЕРИЯ.<br>ЛЮБОВЬ.<br><span class="accent-word">ЗАПРЕДЕЛЬНОЕ.</span></h1>
+</section>
+
+{{ $pages := where .Site.RegularPages "Type" "in" .Site.Params.mainSections }}
+{{ if not $pages }}{{ $pages = .Site.RegularPages }}{{ end }}
+
+{{ with $pages }}
+<section class="home-toc">
+    <div class="toc-label">ИНДЕКС МАТЕРИАЛОВ // ВХОД В СИСТЕМУ</div>
+    <ul class="issue-toc">
+        {{ range $index, $page := first 10 . }}
+        <li>
+            <a href="{{ .RelPermalink }}">
+                <span class="toc-num">{{ printf "%02d" (add $index 1) }} / {{ .Section }}</span>
+                <span class="toc-title">{{ .LinkTitle | markdownify }}</span>
+                <time class="toc-date">{{ .Date.Format "02.01.2006" }}</time>
+            </a>
+        </li>
+        {{ end }}
+    </ul>
+</section>
+{{ end }}
+{{ end }}
