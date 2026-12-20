@@ -4,3 +4,5 @@
 
 # Local Hugo executable
 /hugo.exe
+
+/resources/_gen/

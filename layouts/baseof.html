@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+	{{ partial "opengraph.html" . }}
 	<link rel="stylesheet" href="{{ "css/site.css" | relURL }}?v={{ now.Unix }}">
 </head>
 
@@ -20,7 +21,7 @@
 
     <header class="site-header">
 
-        <a class="home-link" href="{{ "/" | relURL }}">Содержание ↗</a>
+        <a class="home-link" href="{{ site.Home.RelPermalink }}">Содержание ↗</a>
 
         <nav class="site-nav" aria-label="Разделы">
             {{ range .Site.Sections.ByWeight }}

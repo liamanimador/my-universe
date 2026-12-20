@@ -1,0 +1,72 @@
+{{- /* Заголовок и описание страницы */ -}}
+{{- $title := .Title -}}
+{{- if .IsHome -}}
+  {{- $title = site.Title -}}
+{{- end -}}
+
+{{- $description := .Description -}}
+{{- if not $description -}}
+  {{- $description = .Summary | plainify | strings.TrimSpace -}}
+{{- end -}}
+{{- if not $description -}}
+  {{- $description = site.Params.description | default site.Title -}}
+{{- end -}}
+
+{{- /* Ищем первое подходящее изображение публикации */ -}}
+{{- $ogImage := false -}}
+{{- range .Resources.ByType "image" -}}
+  {{- if and (not $ogImage) (reflect.IsImageResourceProcessable .) -}}
+    {{- $ogImage = . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Если фотографии нет, создаём карточку из общей подложки */ -}}
+{{- if $ogImage -}}
+  {{- $ogImage = $ogImage.Fill "1200x630 Center jpeg q85" -}}
+{{- else -}}
+  {{- with resources.Get "images/og-background.png" -}}
+    {{- $background := .Fill "1200x630 Center" -}}
+	{{- $ogText := $title -}}
+	{{- $fontSize := 54 -}}
+	{{- $textY := 175 -}}
+
+	{{- if gt (strings.RuneCount $title) 38 -}}
+	  {{- $ogText = strings.ReplaceRE `(.{1,32})\s+` "$1\n" $title -}}
+	  {{- $fontSize = 46 -}}
+	  {{- $textY = 145 -}}
+
+	  {{- if gt (strings.RuneCount $title) 70 -}}
+		{{- $fontSize = 38 -}}
+	  {{- end -}}
+	{{- end -}}
+
+	{{- $textFilter := images.Text $ogText (dict
+	  "color" "#202020"
+	  "size" $fontSize
+	  "x" 75
+	  "y" $textY
+	  "linespacing" 14
+	) -}}
+    {{- $ogImage = $background.Filter $textFilter -}}
+    {{- $ogImage = $ogImage.Process "jpeg q85" -}}
+  {{- else -}}
+    {{- errorf "Open Graph background not found: assets/images/og-background.png" -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Open Graph */ -}}
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $ogImage.Permalink }}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+{{- /* Twitter Cards, которые также читает ряд сервисов */ -}}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+<meta name="twitter:image" content="{{ $ogImage.Permalink }}">
