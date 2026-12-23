@@ -1,4 +1,5 @@
 {{ define "main" }}
+
 <header class="section-header">
     <p class="section-kicker">Раздел</p>
     <h1>{{ .Title }}</h1>
@@ -7,16 +8,31 @@
     {{ end }}
 </header>
 
+{{ $sections := .Sections }}
+{{ $pages := .RegularPages }}
+
 <ul class="issue-toc">
-    {{ range $index, $page := .Pages }}
-    <li>
-        <a href="{{ .RelPermalink }}">
-            <span class="toc-num">{{ printf "%02d" (add $index 1) }}</span>
-            <span class="toc-title">{{ .LinkTitle | markdownify }}</span>
-            <time class="toc-date">{{ .Date.Format "02.01.2006" }}</time>
+    {{ range $section := $sections }}
+    <li class="toc-entry toc-entry--section">
+        <a href="{{ $section.RelPermalink }}">
+            <span class="toc-num">ПОДРАЗДЕЛ</span>
+            <span class="toc-title">{{ $section.LinkTitle | markdownify }}</span>
+            <span class="toc-date toc-open">ОТКРЫТЬ ↗</span>
         </a>
     </li>
-    {{ else }}
+    {{ end }}
+
+    {{ range $index, $page := $pages }}
+    <li class="toc-entry toc-entry--page">
+        <a href="{{ $page.RelPermalink }}">
+            <span class="toc-num">{{ printf "%02d" (add $index 1) }}</span>
+            <span class="toc-title">{{ $page.LinkTitle | markdownify }}</span>
+            <time class="toc-date">{{ $page.Date.Format "02.01.2006" }}</time>
+        </a>
+    </li>
+    {{ end }}
+
+    {{ if and (not $sections) (not $pages) }}
     <li class="toc-empty">Пока пусто.</li>
     {{ end }}
 </ul>

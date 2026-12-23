@@ -407,7 +407,7 @@ del::after, .strike::after {
     color: var(--ink);
 }
 
-/* Широкая коробка только для нумерованных списков */
+/* Широкая коробка только для нумерованных списков самой статьи (исключаем хлебные крошки и оглавления) */
 .kind-page .site-main ol {
     width: min(1060px, calc(100vw - 32px));
     position: relative;
@@ -832,4 +832,22 @@ body::after {
 .kind-page .site-main img[src$="#scheme"] {
     border: none; /* Убираем рамку, чтобы схема дышала на листе свободно */
     filter: contrast(1.06);
+}
+
+/* --- ПОДРАЗДЕЛЫ В ОГЛАВЛЕНИИ --- */
+.toc-entry--section .toc-num {
+    color: var(--accent);
+}
+
+.toc-entry--section .toc-title {
+    font-weight: 500;
+}
+
+.toc-entry--section .toc-open {
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--accent);
 }
