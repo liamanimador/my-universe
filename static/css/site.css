@@ -752,7 +752,7 @@ body::after {
     height: auto;
     max-width: min(1100px, calc(100vw - 24px));
     max-height: 80vh;
-    margin: 0 auto 0.75rem;
+    margin: 0 auto;
 
     mix-blend-mode: normal;
     border: 1px solid rgba(10, 10, 12, 0.14);
@@ -784,14 +784,33 @@ body::after {
     mix-blend-mode: hard-light;
 }
 
+.kind-page .site-main figure:has(figcaption) {
+    margin-bottom: 4.5rem; /* Оставляем место снизу под вынесенную подпись */
+}
+
 .kind-page .site-main figcaption {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;	
     max-width: 720px;
-    margin: 0 auto;
+    margin: 0.75rem auto 0;
     font-family: var(--font-sans);
     font-size: 0.72rem;
     line-height: 1.4;
     color: var(--muted);
     letter-spacing: 0.02em;
+}
+
+.kind-page .site-main figcaption p {
+    display: inline;
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    line-height: 1.4;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    text-indent: 0;
 }
 
 .kind-page .site-main figcaption::before {
