@@ -9,8 +9,7 @@
     <h1>ИНЖЕНЕРИЯ.<br>ЛЮБОВЬ.<br><span class="accent-word">ЗАПРЕДЕЛЬНОЕ.</span></h1>
 </section>
 
-{{ $pages := where .Site.RegularPages "Type" "in" .Site.Params.mainSections }}
-{{ if not $pages }}{{ $pages = .Site.RegularPages }}{{ end }}
+{{ $pages := .Site.RegularPages.ByDate.Reverse }}
 
 {{ with $pages }}
 <section class="home-toc">
